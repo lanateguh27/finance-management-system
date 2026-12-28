@@ -1,59 +1,170 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Finance Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi manajemen keuangan berbasis web yang dikembangkan menggunakan Laravel 12 untuk membantu pencatatan, pengelolaan, dan pemantauan transaksi keuangan secara terstruktur.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Authentication:** Login dan logout dengan validasi keamanan.
+- **Role-Based Access Control:** Pembatasan akses berdasarkan peran pengguna.
+- **Dashboard:** Menampilkan total pemasukan, pengeluaran, saldo, grafik keuangan, dan transaksi terbaru.
+- **Category Management:** Pengelolaan kategori pemasukan dan pengeluaran.
+- **Transaction Management:** Pencatatan, pengubahan, penghapusan, pencarian, dan filter transaksi.
+- **Financial Reports:** Laporan keuangan berdasarkan periode tertentu.
+- **PDF Export:** Mengunduh laporan keuangan dalam format PDF.
+- **Responsive Interface:** Tampilan yang dapat menyesuaikan ukuran layar.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Teknologi | Kegunaan |
+|---|---|
+| PHP 8.2+ | Bahasa pemrograman |
+| Laravel 12 | Framework backend |
+| MySQL | Database |
+| Blade | Template engine |
+| Bootstrap 5 | UI framework |
+| JavaScript | Interaktivitas |
+| Chart.js | Visualisasi grafik |
+| Laravel DomPDF | Export laporan PDF |
+| Git & GitHub | Version control |
 
-## Learning Laravel
+## Hak Akses Pengguna
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Aplikasi memiliki tiga jenis role dengan hak akses berbeda.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Fitur | Admin | Finance | Viewer |
+|---|:---:|:---:|:---:|
+| Dashboard | ✓ | ✓ | ✓ |
+| Melihat kategori | ✓ | ✓ | ✓ |
+| Mengelola kategori | ✓ | - | - |
+| Melihat transaksi | ✓ | ✓ | ✓ |
+| Menambah transaksi | ✓ | ✓ | - |
+| Mengubah transaksi | ✓ | ✓ | - |
+| Menghapus transaksi | ✓ | ✓ | - |
+| Melihat laporan | ✓ | ✓ | ✓ |
+| Export PDF | ✓ | ✓ | ✓ |
+| Manajemen pengguna | ✓ | - | - |
 
-## Laravel Sponsors
+## Struktur Database
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Aplikasi menggunakan tiga tabel utama:
 
-### Premium Partners
+1. **users** — Menyimpan informasi pengguna dan role.
+2. **categories** — Menyimpan kategori pemasukan dan pengeluaran.
+3. **transactions** — Menyimpan data transaksi keuangan, termasuk pengguna pencatat dan kategori transaksi.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Relasi database:
+- User memiliki banyak transaksi (*One to Many*).
+- Category memiliki banyak transaksi (*One to Many*).
+- Transaction dimiliki oleh satu User dan satu Category (*Many to One*).
 
-## Contributing
+## Instalasi dan Menjalankan Project
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Clone Repository
 
-## Code of Conduct
+```bash
+git clone https://github.com/lanateguh27/finance-management-system.git
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Masuk ke Direktori Project
 
-## Security Vulnerabilities
+```bash
+cd finance-management-system
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Install Dependency
 
-## License
+```bash
+composer install
+npm install
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 4. Konfigurasi Environment
+
+Salin file `.env.example` menjadi `.env`.
+
+Untuk Windows CMD:
+
+```cmd
+copy .env.example .env
+```
+
+Kemudian sesuaikan konfigurasi database pada file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=finance_management
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Buat database dengan nama `finance_management` melalui MySQL atau phpMyAdmin.
+
+### 5. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Jalankan Migration dan Seeder
+
+```bash
+php artisan migrate --seed
+```
+
+Perintah tersebut akan membuat tabel database sekaligus mengisi data awal aplikasi.
+
+### 7. Build Frontend Assets
+
+```bash
+npm run build
+```
+
+### 8. Jalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Akun Pengujian
+
+Gunakan akun berikut untuk mencoba fitur berdasarkan masing-masing role.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@finance.com | password123 |
+| Finance | finance@finance.com | password123 |
+| Viewer | viewer@finance.com | password123 |
+
+**Catatan:** Akun di atas merupakan akun untuk kebutuhan pengujian. Ganti password sebelum digunakan pada lingkungan produksi.
+
+## Validasi dan Keamanan
+
+Beberapa mekanisme keamanan yang diterapkan:
+
+- Validasi input pada proses pengelolaan data.
+- Password pengguna disimpan menggunakan hashing.
+- Middleware autentikasi untuk membatasi akses halaman.
+- Role middleware untuk mengatur hak akses pengguna.
+- CSRF protection pada form.
+- Validasi kesesuaian tipe kategori dengan tipe transaksi.
+- File `.env` dan credential sensitif tidak disertakan dalam repository.
+
+## Developer
+
+**Teguh Maulana Pramudya Raharjo**
+
+GitHub: [@lanateguh27](https://github.com/lanateguh27)
+
+Repository: [Finance Management System](https://github.com/lanateguh27/finance-management-system)
+
+---
+
+*Developed as a Laravel-based web application project.*
